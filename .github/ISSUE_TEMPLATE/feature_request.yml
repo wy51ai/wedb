@@ -1,0 +1,35 @@
+name: Feature Request
+description: Suggest a new feature or improvement for WeDB
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or problem are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you would like this feature to work.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Database engine
+      options:
+        - All
+        - PostgreSQL
+        - MySQL
+        - MariaDB
+        - SQLite
+        - ClickHouse
+        - MongoDB
+        - Redis
+        - Elasticsearch
+        - UI / General

@@ -1,0 +1,62 @@
+# Local databases for running `swift run wedb-smoke` and manual testing.
+# Core smoke-test engines (PostgreSQL, MySQL, MongoDB):
+#   docker compose up -d
+#   swift run wedb-smoke
+# Extra engines (MariaDB, ClickHouse, Redis, Elasticsearch):
+#   docker compose --profile extra up -d
+# Teardown:
+#   docker compose --profile extra down -v
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:15432:5432"
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "127.0.0.1:13306:3306"
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:37017:27017"
+
+  mariadb:
+    image: mariadb:11
+    profiles: ["extra"]
+    environment:
+      MARIADB_ROOT_PASSWORD: secret
+    ports:
+      - "127.0.0.1:13307:3306"
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24
+    profiles: ["extra"]
+    environment:
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports:
+      - "127.0.0.1:18123:8123"
+
+  redis:
+    image: redis:7
+    profiles: ["extra"]
+    ports:
+      - "127.0.0.1:16379:6379"
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    profiles: ["extra"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1:19200:9200"

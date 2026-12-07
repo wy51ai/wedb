@@ -1,0 +1,38 @@
+extension ZhStrings {
+    static let app: [(String, String)] = [
+        // Menus
+        ("New Connection…", "新建连接…"),
+        ("New Query Tab", "新建查询标签页"),
+        ("Open SQL File…", "打开 SQL 文件…"),
+        ("Close Tab", "关闭标签页"),
+        ("Save As…", "另存为…"),
+        ("Import Connections…", "导入连接…"),
+        ("Export Connections…", "导出连接…"),
+        ("Database", "数据库"),
+        ("Run Statement", "执行当前语句"),
+        ("Run All", "全部执行"),
+        ("Cancel Query", "取消查询"),
+        ("Server Activity", "服务器活动"),
+        ("Connect", "连接"),
+        ("Disconnect", "断开连接"),
+        ("Edit Connection…", "编辑连接…"),
+        ("Hide Query History", "隐藏查询历史"),
+        ("Show Query History", "显示查询历史"),
+        ("Next Tab", "下一个标签页"),
+        ("Previous Tab", "上一个标签页"),
+        // Settings
+        ("General", "通用"),
+        ("Some system menu items update after WeDB relaunches.", "部分系统菜单项将在 WeDB 重新启动后更新。"),
+        ("Relaunch Now", "立即重启"),
+        ("Data", "数据"),
+        ("Rows per page", "每页行数"),
+        ("Max rows per query result", "单次查询最多返回行数"),
+        ("Editor", "编辑器"),
+        ("Font size: {0}", "字号：{0}"),
+        ("Safety", "安全"),
+        ("Ask before drop / truncate / kill", "删除 / 清空 / 终止前确认"),
+        ("Storage", "存储"),
+        ("Saved data", "数据保存位置"),
+        ("Passwords are stored in the macOS Keychain.", "密码保存在 macOS 钥匙串中。"),
+    ]
+}
